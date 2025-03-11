@@ -36,3 +36,21 @@ An [`Island`]() object.
 ### Phone.Gesture
 
 A [`Gesture`]() object.
+
+## Island
+
+### Island.new()
+
+An object that represents and contains values for the Island Bar at the top of the phone screen. This object is automatically created when [`Phone.Initialize()`]() is called. See [`Phone.Island']() for more details.
+
+```lua
+local island = Island.new()
+```
+
+### Island:Notify()
+
+Create notification events.
+
+```lua
+Island:Notify(notificationSize: "Small" | "Large" | "Square")
+```
