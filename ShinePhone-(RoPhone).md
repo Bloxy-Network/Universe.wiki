@@ -52,5 +52,5 @@ local island = Island.new()
 Create notification events.
 
 ```lua
-Island:Notify(notificationSize: "Small" | "Large" | "Square")
+island:Notify(notificationSize: "Small" | "Large" | "Square")
 ```
