@@ -31,7 +31,7 @@ Phone.RegisterApp(appName: string, appFrame: CanvasGroup, iconId: number)
 
 ### Phone.Island
 
-An [`Island`]() object.
+An [`Island`](#island) object.
 
 ### Phone.Gesture
 
