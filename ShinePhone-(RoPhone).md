@@ -18,7 +18,7 @@ Use the `Phone.Initizalize()` method to setup the device.
 
 ```lua
 local Phone = require(Universe:WaitForChild("Phone"))
-Phone.Initialize(phoneSettings, dataRemote)
+Phone.Initialize(player, phoneSettings, dataRemote)
 ```
 
 ### Phone.RegisterApp()
