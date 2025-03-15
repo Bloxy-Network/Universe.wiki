@@ -8,8 +8,6 @@
 
 ---
 
-# Classes
-
 ## Phone
 
 ### Phone.Initialize()
@@ -26,31 +24,21 @@ Phone.Initialize(player, phoneSettings, dataRemote)
 Register custom apps with the built-in `Phone.RegisterApp()` method.
 
 ```lua
-Phone.RegisterApp(appName: string, appFrame: CanvasGroup, iconId: number)
+Phone.RegisterApp(appName: string, appFrame: CanvasGroup, imageId: number, theme: Theme, aspectRatio: number)
 ```
 
-### Phone.Island
+### Phone.GetApp()
 
-An [`Island`](#island) object.
-
-### Phone.Gesture
-
-A [`Gesture`]() object.
-
-## Island
-
-### Island.new()
-
-An object that represents and contains values for the Island Bar at the top of the phone screen. This object is automatically created when [`Phone.Initialize()`]() is called. See [`Phone.Island']() for more details.
+Get any app with a special search parameter.
 
 ```lua
-local island = Island.new()
+local app = Phone.GetApp(searchParameter: string | CanvasGroup | GuiButton)
 ```
 
-### Island:Notify()
+### Phone.PushNotification()
 
-Create notification events.
+Push notifications with a simply built-in function.
 
 ```lua
-island:Notify(notificationSize: "Small" | "Large" | "Square")
+Phone.PushNotification(app: App, title: string, description: string, imageId: number, theme: Theme, islandSize: IslandSize)
 ```
