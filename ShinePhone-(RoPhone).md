@@ -88,3 +88,24 @@ end
 
 return AppModule
 ```
+
+### Play Media
+
+```lua
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Universe = ReplicatedStorage:WaitForChild("Universe")
+local Phone = require(Universe:WaitForChild("RoPhone"):WaitForChild("Phone"))
+
+local TITLE = ""
+local AUTHOR = ""
+local ICON_ID = 0
+local SOUND_ID = 0
+
+-- The sound will automatically start playing
+local sound = Phone.PlayMedia(TITLE, AUTHOR, ICON_ID, SOUND_ID)
+
+sound:Pause() -- Manually pause the sound
+sound:Resume() -- Manually resume the sound
+
+sound:Stop() -- Destroys sound and closes media player
+```
