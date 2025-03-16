@@ -1,13 +1,3 @@
-<div align="center">
-
-<img src="https://github.com/user-attachments/assets/a77ce572-f10f-4b52-8070-86db96c3ea6f" width=25%>
-
-# ShinePhone API
-
-</div>
-
----
-
 ## Phone
 
 ### Phone.Initialize()
@@ -41,6 +31,14 @@ Push notifications with a simple built-in function.
 
 ```lua
 Phone.PushNotification(app: App, title: string, description: string, imageId: number, theme: "Light" | "Dark", islandSize: "Large" | "Small" | "Square")
+```
+
+### Phone.PlayMedia()
+
+`Phone.PlayMedia()` is the official way to play media on a device.
+
+```lua
+Phone.PlayMedia(title: string, author: string, iconId: number, soundId: number)
 ```
 
 ## Examples
