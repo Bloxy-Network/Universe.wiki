@@ -24,7 +24,7 @@ Phone.Initialize(player, phoneSettings, dataRemote)
 Register custom apps with the built-in `Phone.RegisterApp()` method.
 
 ```lua
-Phone.RegisterApp(appName: string, appFrame: CanvasGroup, imageId: number, theme: Theme, aspectRatio: number)
+Phone.RegisterApp(appName: string, appFrame: CanvasGroup, imageId: number, theme: "Light" | "Dark")
 ```
 
 ### Phone.GetApp()
@@ -41,4 +41,52 @@ Push notifications with a simply built-in function.
 
 ```lua
 Phone.PushNotification(app: App, title: string, description: string, imageId: number, theme: "Light" | "Dark", islandSize: "Large" | "Small" | "Square")
+```
+
+## Examples
+
+### Initialize Phone
+
+```lua
+-- @ScriptType: LocalScript
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Universe = ReplicatedStorage:WaitForChild("Universe")
+local Phone = require(Universe:WaitForChild("RoPhone"):WaitForChild("Phone"))
+
+Phone.Initialize()
+```
+
+### Register App
+
+AppScript.lua
+
+```lua
+-- @ScriptType: LocalScript
+
+local AppModule = require(script.Parent:WaitForChild("AppModule"))
+AppModule.RegisterApp()
+```
+
+AppModule.lua
+
+```lua
+-- @ScriptType: ModuleScript
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Universe = ReplicatedStorage:WaitForChild("Universe")
+local Phone = require(Universe:WaitForChild("RoPhone"):WaitForChild("Phone"))
+
+local APP_NAME = "ExampleApp"
+local APP_FRAME = script.Parent :: CanvasGroup
+local APP_ICON = 0 :: number
+local APP_THEME = "Dark" :: "Light" | "Dark"
+
+local AppModule = {}
+
+function AppModule.RegisterApp()
+    AppModule.App = Phone.RegisterApp(APP_NAME, APP_FRAME, APP_ICON, APP_THEME)
+end
+
+return AppModule
 ```
