@@ -21,15 +21,15 @@ Phone.Initialize(player, phoneSettings, dataRemote)
 
 ### Phone.RegisterApp()
 
-Register custom apps with the built-in `Phone.RegisterApp()` method.
+Register custom apps with the built-in `Phone.RegisterApp()` method. Returns the app.
 
 ```lua
-Phone.RegisterApp(appName: string, appFrame: CanvasGroup, imageId: number, theme: "Light" | "Dark")
+local app = Phone.RegisterApp(appName: string, appFrame: CanvasGroup, imageId: number, theme: "Light" | "Dark")
 ```
 
 ### Phone.GetApp()
 
-Get any app with a special search parameter.
+Get any app with a special search parameter. Returns the app.
 
 ```lua
 local app = Phone.GetApp(searchParameter: string | CanvasGroup | GuiButton)
