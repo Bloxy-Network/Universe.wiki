@@ -38,7 +38,7 @@ Phone.PushNotification(app: App, title: string, description: string, imageId: nu
 `Phone.PlayMedia()` is the official way to play media on a device. Returns the [`Sound`](https://create.roblox.com/docs/en-us/reference/engine/classes/Sound) object that the media is played on.
 
 ```lua
-Phone.PlayMedia(title: string, author: string, iconId: number, soundId: number)
+local sound = Phone.PlayMedia(title: string, author: string, iconId: number, soundId: number)
 ```
 
 ## Examples
