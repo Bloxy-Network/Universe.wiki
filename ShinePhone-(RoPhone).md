@@ -40,5 +40,5 @@ local app = Phone.GetApp(searchParameter: string | CanvasGroup | GuiButton)
 Push notifications with a simply built-in function.
 
 ```lua
-Phone.PushNotification(app: App, title: string, description: string, imageId: number, theme: Theme, islandSize: "Large" | "Small" | "Square")
+Phone.PushNotification(app: App, title: string, description: string, imageId: number, theme: "Light" | "Dark", islandSize: "Large" | "Small" | "Square")
 ```
