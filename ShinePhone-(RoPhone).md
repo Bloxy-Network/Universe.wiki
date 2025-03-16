@@ -96,8 +96,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Universe = ReplicatedStorage:WaitForChild("Universe")
 local Phone = require(Universe:WaitForChild("RoPhone"):WaitForChild("Phone"))
 
-local TITLE = ""
-local AUTHOR = ""
+local TITLE = "Example Media"
+local AUTHOR = "Example Author"
 local ICON_ID = 0
 local SOUND_ID = 0
 
