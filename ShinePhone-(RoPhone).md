@@ -53,7 +53,7 @@ local sound = Phone.PlayMedia(title: string, author: string, iconId: number, sou
 
 ## App `class`
 
-> Note: This class should never need to be required directly from anywhere other than the [Phone]() Module.
+> Note: This class should never need to be required directly from anywhere other than the [Phone](#phone) Module. Generally, the App object should always be retrieved from [`Phone.RegisterApp()`](#phone.registerapp) or [`Phone.GetApp()`](#phone-getapp)
 
 ### App.new() `method`
 
