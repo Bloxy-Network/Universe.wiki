@@ -1,6 +1,6 @@
 ## Phone
 
-### Phone.Initialize()
+### Phone.Initialize() `method`
 
 Use the `Phone.Initizalize()` method to setup the device.
 
@@ -9,23 +9,27 @@ local Phone = require(Universe:WaitForChild("Phone"))
 Phone.Initialize(player, phoneSettings, dataRemote)
 ```
 
-### Phone.RegisterApp()
+### Phone.RegisterApp() `method`
 
-Register custom apps with the built-in `Phone.RegisterApp()` method. Returns the app.
+Returns [`App`]()
+
+Register custom apps with the built-in `Phone.RegisterApp()` method.
 
 ```lua
 local app = Phone.RegisterApp(appName: string, appFrame: CanvasGroup, imageId: number, theme: "Light" | "Dark")
 ```
 
-### Phone.GetApp()
+### Phone.GetApp() `method`
 
-Get any app with a special search parameter. Returns the app.
+Returns [`App`]()
+
+Get any app with a special search parameter.
 
 ```lua
 local app = Phone.GetApp(searchParameter: string | CanvasGroup | GuiButton)
 ```
 
-### Phone.PushNotification()
+### Phone.PushNotification() `method`
 
 Push notifications with a simple built-in function.
 
@@ -33,9 +37,11 @@ Push notifications with a simple built-in function.
 Phone.PushNotification(app: App, title: string, description: string, imageId: number, theme: "Light" | "Dark", islandSize: "Large" | "Small" | "Square")
 ```
 
-### Phone.PlayMedia()
+### Phone.PlayMedia() `method`
 
-`Phone.PlayMedia()` is the official way to play media on a device. Returns the [`Sound`](https://create.roblox.com/docs/en-us/reference/engine/classes/Sound) object that the media is played on.
+Returns [`Sound`](https://create.roblox.com/docs/en-us/reference/engine/classes/Sound)
+
+`Phone.PlayMedia()` is the official way to play media on a device.
 
 ```lua
 local sound = Phone.PlayMedia(title: string, author: string, iconId: number, soundId: number)
