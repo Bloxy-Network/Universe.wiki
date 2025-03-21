@@ -11,7 +11,7 @@ Phone.Initialize(player, phoneSettings, dataRemote)
 
 ### Phone.RegisterApp() `method`
 
-**Returns** [`App`]()
+**Returns** [`App`](## App.Name `string`)
 
 Register custom apps with the built-in `Phone.RegisterApp()` method.
 
@@ -21,7 +21,7 @@ local app = Phone.RegisterApp(appName: string, appFrame: CanvasGroup, imageId: n
 
 ### Phone.GetApp() `method`
 
-**Returns** [`App`]()
+**Returns** [`App`](## App.Name `string`)
 
 Get any app with a special search parameter.
 
@@ -47,7 +47,7 @@ Phone.PushNotification(app: App, title: string, description: string, imageId: nu
 local sound = Phone.PlayMedia(title: string, author: string, iconId: number, soundId: number)
 ```
 
-### Phone.Apps `{[]}`
+### Phone.Apps `{[App](## App.Name `string`)}`
 
 ### Phone.Notifications
 
