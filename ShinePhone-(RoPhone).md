@@ -53,15 +53,35 @@ local sound = Phone.PlayMedia(title: string, author: string, iconId: number, sou
 
 ## App `class`
 
-### App.Name `string`
+### App.new() `method`
 
-### App.Frame `CanvasGroup`
+**Returns** [`App`](#app-class)
 
-### App.Button `GuiButton`
+Creates a new app object.
+
+```lua
+local app = App.new(appName: string, appFrame: CanvasGroup, imageId: number, theme: "Light" | "Dark")
+```
+
+### App.Name [`string`]()
+
+The name of the specific app.
+
+### App.Frame [`CanvasGroup`]()
+
+The app's main frame.
+
+### App.Button [`GuiButton`]()
+
+The app's button on the home screen.
 
 ### App:Open() `method`
 
+Method for managing the opening of the app.
+
 ### App:Close() `method`
+
+Method for managing the closing of the app.
 
 ## Examples
 
