@@ -47,7 +47,7 @@ Phone.PushNotification(app: App, title: string, description: string, imageId: nu
 local sound = Phone.PlayMedia(title: string, author: string, iconId: number, soundId: number)
 ```
 
-### Phone.Apps `{[App](#app-class)}`
+### Phone.Apps `{`[`App`](#app-class)`}`
 
 ### Phone.Notifications
 
