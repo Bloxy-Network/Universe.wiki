@@ -11,7 +11,7 @@ Phone.Initialize(player, phoneSettings, dataRemote)
 
 ### Phone.RegisterApp() `method`
 
-**Returns** [`App`]()
+**Returns** [`App`](#app-class)
 
 Register custom apps with the built-in `Phone.RegisterApp()` method.
 
