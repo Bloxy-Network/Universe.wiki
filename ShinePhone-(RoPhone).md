@@ -53,6 +53,8 @@ local sound = Phone.PlayMedia(title: string, author: string, iconId: number, sou
 
 ## App `class`
 
+> Note: This class should never need to be required directly from anywhere other than the [Phone]() Module.
+
 ### App.new() `method`
 
 **Returns** [`App`](#app-class)
