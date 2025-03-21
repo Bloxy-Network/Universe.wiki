@@ -21,7 +21,7 @@ local app = Phone.RegisterApp(appName: string, appFrame: CanvasGroup, imageId: n
 
 ### Phone.GetApp() `method`
 
-**Returns** [`App`]()
+**Returns** [`App`](#app-class)
 
 Get any app with a special search parameter.
 
@@ -47,7 +47,7 @@ Phone.PushNotification(app: App, title: string, description: string, imageId: nu
 local sound = Phone.PlayMedia(title: string, author: string, iconId: number, soundId: number)
 ```
 
-### Phone.Apps `{[App]()}`
+### Phone.Apps `{[App](#app-class)}`
 
 ### Phone.Notifications
 
