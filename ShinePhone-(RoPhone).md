@@ -1,4 +1,4 @@
-## Phone
+## Phone `class`
 
 ### Phone.Initialize() `method`
 
@@ -11,7 +11,7 @@ Phone.Initialize(player, phoneSettings, dataRemote)
 
 ### Phone.RegisterApp() `method`
 
-Returns [`App`]()
+**Returns** [`App`]()
 
 Register custom apps with the built-in `Phone.RegisterApp()` method.
 
@@ -21,7 +21,7 @@ local app = Phone.RegisterApp(appName: string, appFrame: CanvasGroup, imageId: n
 
 ### Phone.GetApp() `method`
 
-Returns [`App`]()
+**Returns** [`App`]()
 
 Get any app with a special search parameter.
 
@@ -39,13 +39,29 @@ Phone.PushNotification(app: App, title: string, description: string, imageId: nu
 
 ### Phone.PlayMedia() `method`
 
-Returns [`Sound`](https://create.roblox.com/docs/en-us/reference/engine/classes/Sound)
+**Returns** [`Sound`](https://create.roblox.com/docs/en-us/reference/engine/classes/Sound)
 
 `Phone.PlayMedia()` is the official way to play media on a device.
 
 ```lua
 local sound = Phone.PlayMedia(title: string, author: string, iconId: number, soundId: number)
 ```
+
+### Phone.Apps `{[App]()}`
+
+### Phone.Notifications
+
+## App `class`
+
+### App.Name `string`
+
+### App.Frame `CanvasGroup`
+
+### App.Button `GuiButton`
+
+### App:Open() `method`
+
+### App:Close() `method`
 
 ## Examples
 
