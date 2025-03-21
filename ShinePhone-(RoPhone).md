@@ -49,11 +49,13 @@ local sound = Phone.PlayMedia(title: string, author: string, iconId: number, sou
 
 ### Phone.Apps `{`[`App`](#app-class)`}`
 
+A dictionary of every app that has been registered to the phone. The order of apps in the dictionary is the order in which the apps were registered.
+
 ### Phone.Notifications
 
 ## App `class`
 
-> Note: This class should never need to be required directly from anywhere other than the [Phone](#phone) Module. Generally, the App object should always be retrieved from [`Phone.RegisterApp()`](#phone.registerapp) or [`Phone.GetApp()`](#phone-getapp)
+> Note: This class should never need to be required directly from anywhere other than the [Phone](#phone) Module. Generally, the App object should always be retrieved from [`Phone.RegisterApp()`](#phoneregisterapp-method) or [`Phone.GetApp()`](#phonegetapp-method)
 
 ### App.new() `method`
 
@@ -84,6 +86,32 @@ Method for managing the opening of the app.
 ### App:Close() `method`
 
 Method for managing the closing of the app.
+
+## Island `class`
+
+> Note: This class should never need to be required directly from anywhere other than the [Phone](#phone) Module. Generally, the Island object should always be retrieved from [`Phone.Island`](#phoneisland-island) or different methods within the [Phone](#phone) Module.
+
+### Island.new() `method`
+
+**Returns** [`Island'](#island-class)
+
+Creates a new Island object.
+
+```lua
+local island = Island.new()
+```
+
+### Island.Frame `CanvasGroup`
+
+### Island:Notify() `method`
+
+Send a notification to the island frame.
+
+```lua
+island:Notify(title: string, description: string, imageId: number, durationOverride: number)
+```
+
+### Island:AddMedia() `method`
 
 ## Examples
 
