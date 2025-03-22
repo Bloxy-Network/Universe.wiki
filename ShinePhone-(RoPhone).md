@@ -29,43 +29,17 @@ Get any app with a special search parameter.
 local app = Phone.GetApp(searchParameter: string | CanvasGroup | GuiButton)
 ```
 
-### Phone.PushNotification() `method`
-
-Push notifications with a simple built-in function.
-
-```lua
-Phone.PushNotification(app: App, title: string, description: string, imageId: number, theme: "Light" | "Dark", islandSize: "Large" | "Small" | "Square")
-```
-
-### Phone.PlayMedia() `method`
-
-**Returns** [`Sound`](https://create.roblox.com/docs/en-us/reference/engine/classes/Sound)
-
-`Phone.PlayMedia()` is the official way to play media on a device.
-
-```lua
-local sound = Phone.PlayMedia(title: string, author: string, iconId: number, soundId: number)
-```
-
 ### Phone.Apps `{`[`App`](#app-class)`}`
 
 A dictionary of every app that has been registered to the phone. The order of apps in the dictionary is the order in which the apps were registered.
 
-### Phone.Notifications
+### Phone.Notifications {Notification}
+
+### Phone.Island [`Island`](#island-class)
 
 ## App `class`
 
 > Note: This class should never need to be required directly from anywhere other than the [Phone](#phone) Module. Generally, the App object should always be retrieved from [`Phone.RegisterApp()`](#phoneregisterapp-method) or [`Phone.GetApp()`](#phonegetapp-method)
-
-### App.new() `method`
-
-**Returns** [`App`](#app-class)
-
-Creates a new app object.
-
-```lua
-local app = App.new(appName: string, appFrame: CanvasGroup, imageId: number, theme: "Light" | "Dark")
-```
 
 ### App.Name [`string`]()
 
@@ -79,6 +53,8 @@ The app's main frame.
 
 The app's button on the home screen.
 
+### App.Theme `"Light" | "Dark"`
+
 ### App:Open() `method`
 
 Method for managing the opening of the app.
@@ -87,21 +63,31 @@ Method for managing the opening of the app.
 
 Method for managing the closing of the app.
 
+### App.ButtonClicked [`RBXScriptSignal`]()
+
+### App.Opened [`RBXScriptSignal`]()
+
 ## Island `class`
 
-> Note: This class should never need to be required directly from anywhere other than the [Phone](#phone) Module. Generally, the Island object should always be retrieved from [`Phone.Island`](#phoneisland-island) or different methods within the [Phone](#phone) Module.
+> Note: This class should never need to be required directly from anywhere other than the [Phone](#phone) Module. Generally, the Island object should always be retrieved from [`Phone.Island`](#phoneisland-island)
 
 ### Island.new() `method`
 
 **Returns** [`Island'](#island-class)
 
-Creates a new Island object.
+Island objects are automatically created after calling [`Phone.Initialize()`](). There should never be a reason to create a new Island object.
 
 ```lua
 local island = Island.new()
 ```
 
 ### Island.Frame `CanvasGroup`
+
+### Island.Complete `boolean`
+
+### Island.MediaPlaying `boolean`
+
+### Island.Sound [`Sound`]()
 
 ### Island:Notify() `method`
 
@@ -112,6 +98,102 @@ island:Notify(title: string, description: string, imageId: number, durationOverr
 ```
 
 ### Island:AddMedia() `method`
+
+Add media to the island.
+
+```lua
+island:AddMedia(title: string, author: string, icondId: number, sound: Sound)
+```
+
+### Island.SoundChanged [`RBXScriptSignal`]()
+
+## Gesture `class`
+
+### Gesture.new() `method`
+
+Gesture objects are automatically created after calling [`Phone.Initialize()`](). There should never be a reason to create a new Gesture object.
+
+```lua
+local gesture = Gesture.new()
+```
+
+### Gesture.Button [`GuiButton`]()
+
+### Gesture.ButtonClicked [`RBXScriptSignal`]()
+
+## Homescreen `class`
+
+### Homescreen.new()
+
+Homescreen objects are automatically created after calling [`Phone.Initialize()`](). There should never be a reason to create a new Homescreen object.
+
+### Homescreen.Frame `CanvasGroup`
+
+### Homescreen.Background `ImageLabel`
+
+### Homescreen.Dock [`Dock`]()
+
+### Homescreen.InfoBar [`InfoBar`]()
+
+### Homescreen.Pages = `{`[`Page`]()`}`
+
+### Homescreen:AddPage() `method`
+
+### Homescreen:AddAppButton() `method`
+
+### Homescreen.PageAdded `RBXScriptSignal`
+
+### Homescreen.AppButtonAdded `RBXScriptSignal`
+
+### Homescreen.AppButtonDocked `RBXScriptSignal`
+
+## Dock `class`
+
+### Dock.new() `method`
+
+### Dock.Apps `{`[App]()`}`
+
+### Dock.Grid [`Grid`]()
+
+### Dock:AddAppButton() `method`
+
+## InfoBar `class`
+
+### InfoBar.new() `method`
+
+### InfoBar.Button `GuiButton`
+
+### InfoBar.Dots `{`[`GuiButton`]()`}`
+
+### InfoBar:AddPageDot() `method`
+
+## Page `class`
+
+### Page.new() `method`
+
+Creates a new Page object.
+
+```lua
+local page = Page.new()
+```
+
+### Page.Frame `Frame`
+
+### Page.Grid `{`[`Grid`]()`}`
+
+### Page.AppButtons `{`[`GuiButton`]()`}`
+
+### Page:AddAppButton() `method`
+
+```lua
+local added = page:AddAppButton(appButton: GuiButton)
+```
+
+### Page:RemoveAppButton() `method`
+
+```lua
+page:RemoveAppButton(appButton: GuiButton)
+```
 
 ## Examples
 
