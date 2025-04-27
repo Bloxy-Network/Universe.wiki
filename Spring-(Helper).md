@@ -44,6 +44,7 @@ The animation properties of the spring
 
 ```lua
 -- Example
+
 spring.Started:Connect(function()
     spring.Instance.Visible = true
 end)
@@ -51,10 +52,21 @@ end)
 
 Fired when `Spring:Play()` is called
 
+### Spring.Stopped `RBXScriptSignal`
+
+```lua
+-- Example
+
+spring.Stopped:Connect(function()
+    spring.Instance.Visible = false
+end)
+```
+
 ### Spring.Completed `RBXScriptSignal`
 
 ```lua
 -- Example
+
 spring.Completed:Connect(function()
     spring.Instance.Visible = false
 end)
@@ -66,8 +78,13 @@ Fired when the spring's animation is completed
 
 ```lua
 -- Example
+
 spring.Started:Connect(function()
     print("Started")
+end)
+
+spring.Completed:Connect(function()
+    print("Completed")
 end)
 
 spring:Play()
@@ -82,7 +99,7 @@ spring.Stopped:Connect(function()
     print("Stopped")
 end)
 
-spring:Play()
+spring:Stop()
 ```
 
 Stops the spring
