@@ -32,7 +32,7 @@ spring.Fequency = 1
 
 The frequency of the spring
 
-## Spring.Properties `{[string]: any}`
+### Spring.Properties `{[string]: any}`
 
 ```lua
 spring.Properties = {Position = UDim2.new(.5,0,.5,0)}
@@ -40,7 +40,7 @@ spring.Properties = {Position = UDim2.new(.5,0,.5,0)}
 
 The animation properties of the spring
 
-## Spring.Started `RBXScriptSignal`
+### Spring.Started `RBXScriptSignal`
 
 ```lua
 -- Example
@@ -51,7 +51,7 @@ end)
 
 Fired when `Spring:Play()` is called
 
-## Spring.Completed `RBXScriptSignal`
+### Spring.Completed `RBXScriptSignal`
 
 ```lua
 -- Example
@@ -61,3 +61,28 @@ end)
 ```
 
 Fired when the spring's animation is completed
+
+### Spring:Play() `method`
+
+```lua
+-- Example
+spring.Started:Connect(function()
+    print("Started")
+end)
+
+spring:Play()
+```
+
+Plays the spring
+
+### Spring:Stop() `method`
+
+```lua
+spring.Stopped:Connect(function()
+    print("Stopped")
+end)
+
+spring:Play()
+```
+
+Stops the spring
